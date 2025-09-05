@@ -10,6 +10,7 @@
     <h:body>
         <div class="card">
             <h:form>
+                <!--Muestra la interfaz de menu Principal-->
                 <div class="card">
                       <p:growl id="messages" showDetail="true"  />
                     <p:menubar>
@@ -23,13 +24,21 @@
 
                     </p:menubar>
                 </div>
+                <!--DataTable-->
+                <div class="card">
+                    <p:dataTable value="#{indexControlador.clientes}" var="cliente" id="clientes-tabla" widgetVar="clientesTable">
+                       <f:facet name="header">
+                              <div class="flex justify-content-center flex-wrap card-container yellow-container">
+                                    <div class="flex align-item-center justify-content-center w-20rem h-4rem bg-yellow-500 font-bold text-gray-900 border-round m-2">
+                                    <h3> Zona Fit (GYM)</h3>
+                                    </div>
+                              </div>
+                       </f:facet> 
+                    </p:dataTable>
+                </div>
             </h:form>
         </div>
-        <div class="flex justify-content-center flex-wrap card-container yellow-container">
-            <div class="flex align-item-center justify-content-center w-20rem h-4rem bg-yellow-500 font-bold text-gray-900 border-round m-2">
-            <h3> Zona Fit (GYM)</h3>
-            </div>
-        </div>
+      
     </h:body>
 </h:html>
   
