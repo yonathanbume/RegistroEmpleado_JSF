@@ -34,6 +34,18 @@
                                     </div>
                               </div>
                        </f:facet> 
+                       <p:column headerText="ID">
+                            <h:outputText value="#{cliente.id}" />
+                       </p:column>
+                        <p:column headerText="nombre">
+                            <h:outputText value="#{cliente.nombre}" />
+                       </p:column>
+                         <p:column headerText="Apellido">
+                            <h:outputText value="#{cliente.apellido}" />
+                       </p:column>                      
+                        <p:column headerText="Menbresia">
+                            <h:outputText value="#{cliente.menbresia}" />
+                       </p:column>    
                     </p:dataTable>
                 </div>
             </h:form>
