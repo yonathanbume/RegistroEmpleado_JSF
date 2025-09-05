@@ -8,6 +8,23 @@
           
     </h:head>
     <h:body>
+        <div class="card">
+            <h:form>
+                <div class="card">
+                      <p:growl id="messages" showDetail="true"  />
+                    <p:menubar>
+                        <p:menuitem value="Inicio" icon="pi pi-fw pi-user" actionListener="#{indexControlador.cargarDatos}" />
+                        <p:menuitem value="Configuracion" icon="pi pi-spin pi-cog" actionListener="#{indexControlador.cargarDatos}" />
+                        <p:menuitem value="Cargando" icon="pi pi-spin pi-spinner" actionListener="#{indexControlador.cargarDatos}" />
+                        <p:menuitem value="Apple" icon="pi pi-apple" actionListener="#{indexControlador.cargarDatos}" />
+                        <p:menuitem value="Prime" icon="pi pi-prime" actionListener="#{indexControlador.cargarDatos}" />
+                        <p:menuitem value="Microsoft" icon="pi pi-microsoft" actionListener="#{indexControlador.cargarDatos}" />
+                        <p:menuitem value="Github" icon="pi pi-github" actionListener="#{indexControlador.cargarDatos}" />
+
+                    </p:menubar>
+                </div>
+            </h:form>
+        </div>
         <div class="flex justify-content-center flex-wrap card-container yellow-container">
             <div class="flex align-item-center justify-content-center w-20rem h-4rem bg-yellow-500 font-bold text-gray-900 border-round m-2">
             <h3> Zona Fit (GYM)</h3>

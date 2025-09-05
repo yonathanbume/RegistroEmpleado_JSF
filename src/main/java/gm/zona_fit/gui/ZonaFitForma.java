@@ -79,7 +79,7 @@ public class ZonaFitForma extends JFrame{
                     cliente.getId(),
                     cliente.getNombre(),
                     cliente.getApellido(),
-                    cliente.getMembresia()
+                    cliente.getMenbresia()
             };
             this.tablaModeloClientes.addRow(renglonCliente);
         });

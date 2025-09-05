@@ -84,11 +84,11 @@ public class ZonaFitApplication implements CommandLineRunner {
 				logger.info("Apellido: ");
 				var apellido = consola.nextLine();
 				logger.info("Membresia: ");
-				var membresia = Integer.parseInt(consola.nextLine());
+				var menbresia = Integer.parseInt(consola.nextLine());
 				var cliente = new Cliente();
 				cliente.setNombre(nombre);
 				cliente.setApellido(apellido);
-				cliente.setMembresia(membresia);
+				cliente.setMenbresia(menbresia);
 				clienteServicio.guardarCliente(cliente);
 				logger.info("Cliente agregado: " + cliente + nl);
 			}
@@ -103,10 +103,10 @@ public class ZonaFitApplication implements CommandLineRunner {
 					logger.info("Apellido: ");
 					var apellido = consola.nextLine();
 					logger.info("Membresia: ");
-					var membresia = Integer.parseInt(consola.nextLine());
+					var menbresia = Integer.parseInt(consola.nextLine());
 					cliente.setNombre(nombre);
 					cliente.setApellido(apellido);
-					cliente.setMembresia(membresia);
+					cliente.setMenbresia(menbresia);
 					clienteServicio.guardarCliente(cliente);
 					logger.info("Cliente modificado: " + cliente + nl);
 				}
