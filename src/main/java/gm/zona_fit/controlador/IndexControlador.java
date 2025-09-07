@@ -22,6 +22,7 @@ public class IndexControlador {
     @Autowired
     IClienteServicio clienteServicio;
     private List<Cliente> clientes;
+    private Cliente clienteSeleccionado;
     private static final Logger logger=
     LoggerFactory.getLogger(IndexControlador.class);
     @PostConstruct
@@ -34,5 +35,8 @@ public class IndexControlador {
         //imprimimos el listado del cliente 
         this.clientes.forEach(cliente -> {  logger.info("Cliente: "+cliente.toString());  });
         
+    }
+    public void agregarCliente(){
+        this.clienteSeleccionado=new Cliente();
     }
 }

@@ -9,12 +9,14 @@
     </h:head>
     <h:body>
         <div class="card">
-            <h:form>
+            <h:form id="forma-clientes">
                 <!--Muestra la interfaz de menu Principal-->
                 <div class="card">
                       <p:growl id="messages" showDetail="true"  />
                     <p:menubar>
                         <p:menuitem value="Inicio" icon="pi pi-fw pi-user" actionListener="#{indexControlador.cargarDatos}" />
+                        <p:menuitem value="Nuevo Cliente" icon="pi pi-fw pi-plus" actionListener="#{indexControlador.agregarCliente}"   
+                         update=":forma-modal:cliente-ventana" oncomplete="PF('VentanaModalCliente').show()"  />
                         <p:menuitem value="Configuracion" icon="pi pi-spin pi-cog" actionListener="#{indexControlador.cargarDatos}" />
                         <p:menuitem value="Cargando" icon="pi pi-spin pi-spinner" actionListener="#{indexControlador.cargarDatos}" />
                         <p:menuitem value="Apple" icon="pi pi-apple" actionListener="#{indexControlador.cargarDatos}" />
@@ -48,6 +50,20 @@
                        </p:column>    
                     </p:dataTable>
                 </div>
+               
+            </h:form>
+            <h:form id="forma-modal">
+                 <p:dialog header="Detalles Cliente" showEffect="fade"
+                 modal="true" widgetVar="VentanaModalCliente"
+                 resposnive="true">
+                 <p:outputPanel id="cliente-ventana" class="ui-fluid">
+                    <div class="field">
+                        <p:outputLabel for="nombre" >Nombre</p:outputLabel>
+                        <p:inputText id="nombre" value="#{indexControlador.clienteSeleccionado.nombre}" required="true"/>
+
+                    </div>
+                 </p:outputPanel>
+                </p:dialog>
             </h:form>
         </div>
       
