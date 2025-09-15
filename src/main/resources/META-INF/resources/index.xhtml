@@ -60,9 +60,28 @@
                     <div class="field">
                         <p:outputLabel for="nombre" >Nombre</p:outputLabel>
                         <p:inputText id="nombre" value="#{indexControlador.clienteSeleccionado.nombre}" required="true"/>
-
+                    </div>
+                     <div class="field">
+                        <p:outputLabel for="apellido" >Apellido</p:outputLabel>
+                        <p:inputText id="apellido" value="#{indexControlador.clienteSeleccionado.apellido}" required="true"/>
+                    </div>
+                     <div class="field">
+                        <p:outputLabel for="menbresia" >Menbresia</p:outputLabel>
+                        <p:inputNumber id="menbresia" value="#{indexControlador.clienteSeleccionado.menbresia}" required="true"/>
                     </div>
                  </p:outputPanel>
+                 <f:facet name="footer">
+                    <p:commandButton value="Guardar" icon="pi pi-check"
+                    process="cliente-ventana @this"
+                    actionListener="#{indexControlador.guardarCliente}"
+                    update=":forma-clientes:messages :forma-clientes:clientes-tabla"
+                    oncomplete="PF('VentanaModalCliente').hide()">
+                    <!--los imput se procesan cuando agregamos los @this-->
+                    </p:commandButton>
+                    <p:commandButton value="Cancelar" icon="pi pi-times"
+                    onclick="PF('VentanaModalCliente').hide()">
+                    </p:commandButton>
+                   </f:facet>
                 </p:dialog>
             </h:form>
         </div>
