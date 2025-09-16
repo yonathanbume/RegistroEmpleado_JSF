@@ -47,7 +47,22 @@
                        </p:column>                      
                         <p:column headerText="Menbresia">
                             <h:outputText value="#{cliente.menbresia}" />
-                       </p:column>    
+                       </p:column>
+                       <p:column>
+                            <p:commandButton value="Editar" icon="pi pi-pencil"
+                            update=":forma-modal:cliente-ventana"
+                            process="@this"
+                            oncomplete="PF('VentanaModalCliente').show()"
+                            class="ui-button-primary"
+                            style="margin-right: .5rem;">
+                            <f:setPropertyActionListener 
+                            value="#{cliente}" 
+                            target="#{indexControlador.clienteSeleccionado}" />
+                            <p:resetInput target=":forma-modal:cliente-ventana">
+
+                            </p:resetInput>
+                            </p:commandButton>
+                       </p:column>   
                     </p:dataTable>
                 </div>
                
@@ -72,10 +87,10 @@
                  </p:outputPanel>
                  <f:facet name="footer">
                     <p:commandButton value="Guardar" icon="pi pi-check"
-                    process="cliente-ventana @this"
-                    actionListener="#{indexControlador.guardarCliente}"
-                    update=":forma-clientes:messages :forma-clientes:clientes-tabla"
-                    oncomplete="PF('VentanaModalCliente').hide()">
+                        process="cliente-ventana @this"
+                        actionListener="#{indexControlador.guardarCliente}"
+                        update=":forma-clientes:messages :forma-clientes:clientes-tabla"
+                        oncomplete="PF('VentanaModalCliente').hide()">
                     <!--los imput se procesan cuando agregamos los @this-->
                     </p:commandButton>
                     <p:commandButton value="Cancelar" icon="pi pi-times"

@@ -51,6 +51,11 @@ public class IndexControlador {
             this.clientes.add(this.clienteSeleccionado); 
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Cliente Agregado"));            
         }
+        //modificar
+        else{
+            this.clienteServicio.guardarCliente(this.clienteSeleccionado);
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Cliente Modificado"));
+        }
         //ocultar la ventana modal
         PrimeFaces.current().executeScript("PF('VentanaModalCliente').hide()");
         //actualizar el datatable ajax
