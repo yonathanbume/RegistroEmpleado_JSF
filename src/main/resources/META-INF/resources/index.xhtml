@@ -62,10 +62,10 @@
 
                             </p:resetInput>
                             </p:commandButton>
-                            <p:commandButton value="Eliminar" class="ui-button-danger"
-                             icon="pi pi-trash"
-                             process="@this"
-                             oncomplete="PF('eliminarClienteVentana').show()">
+                            <p:commandButton value="Eliminar" styleClass="ui-button-danger"
+                                            icon="pi pi-trash"
+                                            process="@this"
+                                            oncomplete="PF('eliminarClienteVentana').show()">
                                 <f:setPropertyActionListener 
                                 value="#{cliente}"
                                 target="#{indexControlador.clienteSeleccionado}">
@@ -109,19 +109,20 @@
                    </f:facet>
                 </p:dialog>
                 <p:confirmDialog widgetVar="eliminarClienteVentana"
-                showEffect="fade" width="300"
-                message="¿Esta seguro de eliminar este cliente?"
-                header="Confirmacion" severity="warn">
-                <p:commandButton value="Si" icon="pi pi-check"
-                process="@this"
-                actionListener="#{indexControlador.eliminarCliente}"
-                oncomplete="PF('eliminarClienteVentana').hide()">
-                </p:commandButton>
-                <p:commandButton value="No" type="button"
-                styleClass="ui-button-secondary"
-                icon="pi pi-times"
-                onclick="PF('eliminarClienteVentana').hide()">
-                </p:commandButton>
+                                    showEffect="fade" width="300"
+                                    message="¿Esta seguro de eliminar este cliente?"
+                                    header="Confirmacion" severity="warn">
+                                    <p:commandButton value="Si" icon="pi pi-check"
+                                                    process="@this"
+                                                    action="#{indexControlador.eliminarCliente}"
+                                                    update="forma-clientes:messages forma-clientes:clientes-tabla"
+                                                    oncomplete="PF('eliminarClienteVentana').hide()">
+                                    </p:commandButton>
+                                    <p:commandButton value="No" type="button"
+                                                    styleClass="ui-button-secondary"
+                                                    icon="pi pi-times"
+                                                    onclick="PF('eliminarClienteVentana').hide()">
+                                    </p:commandButton>
                 </p:confirmDialog>
             </h:form>
         </div>

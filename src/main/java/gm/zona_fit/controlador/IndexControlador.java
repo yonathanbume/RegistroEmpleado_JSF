@@ -63,4 +63,16 @@ public class IndexControlador {
         //reset del objeto cliente seleccionado
         this.clienteSeleccionado=null;
     }
+    public void eliminarCliente(){
+        logger.info("cliente a Eliminar"+this.clienteSeleccionado);
+        this.clienteServicio.eliminarCliente(this.clienteSeleccionado);
+        //eliminar el cliente de la lista
+        this.clientes.remove(this.clienteSeleccionado);
+        //reset del objeto cliente seleccionado
+        this.clienteSeleccionado=null;
+        FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Éxito", "Cliente eliminado");
+        FacesContext.getCurrentInstance().addMessage(null, msg);
+       // FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Cliente Eliminado"));
+        PrimeFaces.current().ajax().update("forma-clientes:mensajes","forma-clientes:clientes-tabla");
+    }
 }
